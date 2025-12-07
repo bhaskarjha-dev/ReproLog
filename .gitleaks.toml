@@ -1,0 +1,16 @@
+title = "ReproLog Gitleaks Config"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclude gitignored virtualenvs, local caches, and private spec copies"
+paths = [
+  '''.*[\\/]\.venv[\\/].*''',
+  '''.*\.venv[\\/].*''',
+  '''.*[\\/]\.pytest_cache[\\/].*''',
+  '''.*[\\/]\.ruff_cache[\\/].*''',
+  '''.*[\\/]\.hypothesis[\\/].*''',
+  '''.*[\\/]\.reprolog_cache[\\/].*''',
+  '''.*[\\/]\.spec[\\/].*''',
+]
