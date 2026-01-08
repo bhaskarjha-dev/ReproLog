@@ -1,0 +1,98 @@
+as_of_date: "2026-01-08"
+usd_to_inr: 84.5
+source_urls:
+  - https://ai.google.dev/gemini-api/docs/pricing
+  - https://openai.com/api/pricing/
+  - https://www.anthropic.com/pricing
+models:
+  deterministic-baseline:
+    provider: local
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "CPU deterministic baseline"
+  gemma4:e4b:
+    provider: local_ollama
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "Local Ollama inference on RTX 3500 Ada 12 GB"
+  qwen3:8b:
+    provider: local_ollama
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "Local Ollama inference on RTX 3500 Ada 12 GB"
+  qwen3-vl:4b:
+    provider: local_ollama
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "Local Ollama inference on RTX 3500 Ada 12 GB"
+  lfm2.5-thinking:1.2b-q4_K_M:
+    provider: local_ollama
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "Local Ollama inference on RTX 3500 Ada 12 GB"
+  Qwen/Qwen3-0.6B:
+    provider: local_gpu
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "Local PyTorch hidden-state probing on RTX 3500 Ada 12 GB"
+  google/gemma-3-270m-it:
+    provider: local_gpu
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "Local PyTorch hidden-state probing on RTX 3500 Ada 12 GB"
+  google/gemma-3-1b-it:
+    provider: local_gpu
+    input_per_1m_usd: 0.0
+    cached_per_1m_usd: 0.0
+    output_per_1m_usd: 0.0
+    gpu_hour_usd: 0.0
+    notes: "Target local PyTorch model once HF_TOKEN accepted"
+  claude-sonnet-5-5:
+    provider: anthropic
+    input_per_1m_usd: 3.00
+    cached_per_1m_usd: 0.30
+    output_per_1m_usd: 15.00
+    gpu_hour_usd: 0.0
+    notes: "List-price reference for Kramak Bench Claude Code arm"
+  claude-haiku-5-5:
+    provider: anthropic
+    input_per_1m_usd: 1.00
+    cached_per_1m_usd: 0.10
+    output_per_1m_usd: 5.00
+    gpu_hour_usd: 0.0
+    notes: "List-price reference for Kramak Bench offline fixture replay"
+  gpt-6-luna:
+    provider: openai
+    input_per_1m_usd: 0.40
+    cached_per_1m_usd: 0.10
+    output_per_1m_usd: 1.60
+    gpu_hour_usd: 0.0
+    notes: "List-price reference for Kramak Bench Codex CLI offline fixture replay"
+  gpt-6.2-sol:
+    provider: openai
+    input_per_1m_usd: 1.75
+    cached_per_1m_usd: 0.175
+    output_per_1m_usd: 14.00
+    gpu_hour_usd: 0.0
+    notes: "List-price reference for Kramak Bench Codex CLI arm"
+  gemini-3.8-flash:
+    provider: gemini
+    input_per_1m_usd: 0.75
+    cached_per_1m_usd: 0.075
+    output_per_1m_usd: 3.75
+    gpu_hour_usd: 0.0
+    notes: "List-price reference for Holdout optional cloud comparator"
