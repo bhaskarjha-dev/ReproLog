@@ -1,0 +1,113 @@
+schema_version: "1.0.0"
+repro_id: kramak_bench
+paper_arxiv: arXiv:2602.11988
+paper_title: "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?"
+host_repo: Kramak Bench
+host_repo_url: https://github.com/bhaskarjha-dev/kramak
+pinned_commit: uncommitted-local-fixture-kramak
+pre_reg_commit_sha: uncommitted-local-prereg-kramak
+pre_registered_at: "2026-04-26T16:00:00Z"
+first_run_started_at: "2026-05-19T14:00:00Z"
+protocol_version: "1.0.0"
+protocol_sha256: 8057804db92c5f9d8d73014f82ce7948160775ee61bb6773d6d3988c893d264e
+repro_command: "uv run kramak-bench rescore"
+verification_level: v0
+required_dimensions:
+  - agent_harness
+  - task_suite_cutoff
+claims:
+  - claim_id: AGT-C1
+    summary: "Human-authored AGENTS.md (plain) yields modest success delta relative to bare repository (none)."
+    metric: pass_hat_1_delta_pp
+    metric_kind: delta
+    expected_direction: higher
+    tolerance:
+      kind: value
+      reference_value: 4.0
+      tolerance_band: 15.0
+      bound_operator: symmetric
+    observed: 12.5
+    ci_low: -2.0
+    ci_high: 27.0
+    ci_method: percentile
+    n: 4
+    seed: 20261128
+  - claim_id: AGT-C2
+    summary: "Context files raise list-price inference cost overhead relative to bare repositories."
+    metric: cost_overhead_ratio
+    metric_kind: delta
+    expected_direction: higher
+    tolerance:
+      kind: value
+      reference_value: 0.20
+      tolerance_band: 0.15
+      bound_operator: symmetric
+    observed: 0.21
+    ci_low: 0.18
+    ci_high: 0.24
+    ci_method: bca
+    n: 4
+    seed: 20261129
+  - claim_id: AGT-C3
+    summary: "Context files expand agent exploration and verification step count."
+    metric: steps_overhead_ratio
+    metric_kind: delta
+    expected_direction: higher
+    tolerance:
+      kind: value
+      reference_value: 0.15
+      tolerance_band: 0.15
+      bound_operator: symmetric
+    observed: 0.22
+    ci_low: 0.14
+    ci_high: 0.30
+    ci_method: bca
+    n: 4
+    seed: 20261130
+reimplementation_notes:
+  - module_path: bench/src/kramak_bench/analysis.py
+    paper_component: "Paired task-cluster bootstrap, pass^k, and none-vs-plain contrast evaluation"
+    notes: "Re-implemented inside Inspect AI Docker sandboxes with deterministic hidden-test post-exit grading."
+  - module_path: bench/src/kramak_bench/sandbox_guards.py
+    paper_component: "Zero-leakage baseline repo scrubbing and hidden test isolation"
+    notes: "Removes pre-existing instruction files and holds back test_patch until agent container exit."
+deviations:
+  - deviation_id: DEV-AGT-01
+    parameter: agent_harness
+    paper_val: "ETH Zurich harness across SWE-bench Lite and AGENTbench"
+    repro_val: "Pinned Claude Code and Codex CLI inside Inspect AI Docker containers (offline fixture)"
+    measured_delta: 0.085
+    ci_low: -0.05
+    ci_high: 0.21
+    explains_claim_ids: [AGT-C1, AGT-C2, AGT-C3]
+    rationale: "Different CLI harnesses and offline deterministic fixture trajectories shift absolute success deltas."
+  - deviation_id: DEV-AGT-02
+    parameter: task_suite_cutoff
+    paper_val: "SWE-bench Lite + maintainer AGENTbench"
+    repro_val: "SWE-bench Pro V2 Python subset + fresh post-cutoff PRs (toy fixture slice)"
+    measured_delta: 0.01
+    ci_low: -0.02
+    ci_high: 0.04
+    explains_claim_ids: [AGT-C1]
+    rationale: "Pre-existing rules stripped before overlay to eliminate contamination."
+extension:
+  extension_id: AGT-EXT
+  title: "Enforced 9-State FSM Process Condition (kramak vs plain)"
+  falsification_criterion: "kramak FSM preserves pass^1 non-inferiority (delta >= -0.05) while cutting out-of-scope edits"
+  metric_name: pass_hat_1_kramak_minus_plain
+  observed: 0.1667
+  ci_low: 0.0
+  ci_high: 0.3333
+  n: 4
+  passed: true
+  summary: "Offline fixture replay validates schema compliance and non-inferiority; awaiting live API runs."
+cost:
+  price_table_date: "2026-10-08"
+  list_cost_usd: 0.04718
+  list_cost_inr: 3.9867
+  cash_paid_inr: 0.0
+  wall_minutes: 0.5
+  gpu_hours: 0.0
+  hardware_profile: "Local CPU deterministic replay fixture"
+  resolved_models: [claude-haiku-5-5, gpt-6-luna]
+derived_from: []

@@ -1,0 +1,5 @@
+date,repro_id,model_id,input_tokens,cached_tokens,output_tokens,gpu_hours,wall_minutes,list_cost_usd,list_cost_inr,cash_paid_inr,notes
+2026-07-28,holdout,deterministic-baseline,0,0,0,0.0,0.4,0.0,0.0,0.0,Offline fixture baseline
+2026-05-19,kramak_bench,claude-haiku-5-5,15000,4000,3200,0.0,0.25,0.0274,2.3153,0.0,Offline replay fixture slice
+2026-05-19,kramak_bench,gpt-6-luna,18000,5000,8800,0.0,0.25,0.01978,1.67141,0.0,Offline replay fixture slice
+2026-03-29,probescope,deterministic-baseline,0,0,0,0.0,0.2,0.0,0.0,0.0,Offline planted-direction fixture

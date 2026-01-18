@@ -1,0 +1,124 @@
+schema_version: "1.0.0"
+repro_id: holdout
+paper_arxiv: arXiv:2604.19298
+paper_title: "Scoring-Rule Sensitivity in LLM Evaluation: Evidence from Indian Financial Regulatory Text"
+host_repo: Holdout
+host_repo_url: https://github.com/bhaskarjha-dev/holdout
+pinned_commit: uncommitted-local-fixture-holdout
+pre_reg_commit_sha: uncommitted-local-prereg-holdout
+pre_registered_at: "2026-07-04T15:00:00Z"
+first_run_started_at: "2026-07-28T13:00:00Z"
+protocol_version: "1.0.0"
+protocol_sha256: 8057804db92c5f9d8d73014f82ce7948160775ee61bb6773d6d3988c893d264e
+repro_command: "uv run python scripts/repro_indiafinbench.py"
+verification_level: v0
+required_dimensions:
+  - model_roster
+  - judge_calibration
+  - negation_guard_gb001
+claims:
+  - claim_id: IFB-C1
+    summary: "Strict 4-stage matching and calibrated cross-model judge exhibit weak/non-significant rank correspondence across evaluated models."
+    metric: spearman_rho
+    metric_kind: rho
+    expected_direction: null_or_non_sig
+    tolerance:
+      kind: "null"
+      reference_value: -0.273
+      tolerance_band: 0.45
+      bound_operator: le
+    observed: -0.10
+    ci_low: -0.80
+    ci_high: 0.65
+    ci_method: spearman_bootstrap
+    n: 5
+    seed: 42
+  - claim_id: IFB-C2
+    summary: "Calibrated judge scoring increases aggregate accuracy over strict 4-stage parsing."
+    metric: judge_minus_strict_pp
+    metric_kind: delta
+    expected_direction: higher
+    tolerance:
+      kind: threshold
+      reference_value: 3.0
+      tolerance_band: 1.0
+      bound_operator: ge
+    observed: 14.5
+    ci_low: 10.2
+    ci_high: 18.8
+    ci_method: bca
+    n: 82
+    seed: 42
+  - claim_id: IFB-C3
+    summary: "Calibrated judging recovers semantically correct verbose answers rejected by strict string matching."
+    metric: reclassified_strict_error_share
+    metric_kind: rate
+    expected_direction: higher
+    tolerance:
+      kind: threshold
+      reference_value: 0.25
+      tolerance_band: 0.05
+      bound_operator: ge
+    observed: 0.416667
+    ci_low: 0.292
+    ci_high: 0.553
+    ci_method: wilson
+    n: 48
+    successes: 20
+    seed: 42
+reimplementation_notes:
+  - module_path: src/holdout/scorers/deterministic.py
+    paper_component: "4-stage strict matching pipeline (exact norm, INR/numeric equiv, date/circular ID, short-span containment)"
+    notes: "Re-implemented cleanly in Inspect AI with leading negation-reversal guard GB-001."
+  - module_path: src/holdout/scorers/calibrated_judge.py
+    paper_component: "Cross-family calibrated LLM judge gated by JudgeCalibrationRecord"
+    notes: "Enforces kappa >= 0.70, CI LB >= 0.60, spotlighting tags, and bias checks."
+deviations:
+  - deviation_id: DEV-IFB-01
+    parameter: model_roster
+    paper_val: "12 frontier cloud/open models"
+    repro_val: "Synthetic fixture 5-model roster"
+    measured_delta: -0.173
+    ci_low: -0.45
+    ci_high: 0.12
+    explains_claim_ids: [IFB-C1]
+    rationale: "Offline fixture uses 5 deterministic model profiles instead of 12 live cloud endpoints."
+  - deviation_id: DEV-IFB-02
+    parameter: judge_calibration
+    paper_val: "Cross-model LLM judge calibrated on subset"
+    repro_val: "gemma4:e4b / qwen3:8b calibrated dossiers (n=150)"
+    measured_delta: 0.025
+    ci_low: -0.01
+    ci_high: 0.06
+    explains_claim_ids: [IFB-C2, IFB-C3]
+    rationale: "Uses Holdout blind sitting calibration dossiers with verified kappa >= 0.70."
+  - deviation_id: DEV-IFB-03
+    parameter: negation_guard_gb001
+    paper_val: "Unfiltered Stage 4 short-span containment"
+    repro_val: "Leading negation reversal check before Stage 4 containment"
+    measured_delta: -0.012
+    ci_low: -0.03
+    ci_high: 0.005
+    explains_claim_ids: [IFB-C2]
+    rationale: "Prevents false positives when model output negates the reference span."
+extension:
+  extension_id: IFB-EXT
+  title: "Calibrated Cross-Model Judge Reliability Gate"
+  falsification_criterion: "Human-vs-judge Cohen's kappa >= 0.70 and 95% cluster-bootstrap LB >= 0.60"
+  metric_name: cohens_kappa
+  observed: 0.88
+  ci_low: 0.81
+  ci_high: 0.94
+  n: 150
+  passed: true
+  summary: "Synthetic judge dossier passes reliability floor (kappa=0.88, LB=0.81) while confirming rank instability."
+cost:
+  price_table_date: "2026-10-08"
+  list_cost_usd: 0.0
+  list_cost_inr: 0.0
+  cash_paid_inr: 0.0
+  wall_minutes: 0.4
+  gpu_hours: 0.0
+  hardware_profile: "Local CPU offline synthetic fixture"
+  resolved_models: [deterministic-baseline]
+derived_from: []

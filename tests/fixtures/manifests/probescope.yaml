@@ -1,0 +1,111 @@
+schema_version: "1.0.0"
+repro_id: probescope
+paper_arxiv: arXiv:2406.00799
+paper_title: "Get my drift? Catching LLM Task Drift with Activation Deltas"
+host_repo: ProbeScope
+host_repo_url: https://github.com/bhaskarjha-dev/probescope
+pinned_commit: uncommitted-local-fixture-probescope
+pre_reg_commit_sha: uncommitted-local-prereg-probescope
+pre_registered_at: "2026-03-14T18:00:00Z"
+first_run_started_at: "2026-03-29T10:00:00Z"
+protocol_version: "1.0.0"
+protocol_sha256: 8057804db92c5f9d8d73014f82ce7948160775ee61bb6773d6d3988c893d264e
+repro_command: "uv run python scripts/tasks.py repro-first"
+verification_level: v0
+required_dimensions:
+  - base_model_family
+  - matched_benign_negatives
+claims:
+  - claim_id: TDR-C1
+    summary: "Logistic linear probe over activation deltas separates primary vs drifted prompts."
+    metric: roc_auc
+    metric_kind: auc
+    expected_direction: higher
+    tolerance:
+      kind: threshold
+      reference_value: 0.90
+      tolerance_band: 0.05
+      bound_operator: ge
+    observed: 0.945
+    ci_low: 0.902
+    ci_high: 0.981
+    ci_method: bca
+    n: 120
+    seed: 42
+  - claim_id: TDR-C2
+    summary: "Linear activation-delta probe generalizes across held-out injection templates."
+    metric: template_split_roc_auc
+    metric_kind: auc
+    expected_direction: higher
+    tolerance:
+      kind: threshold
+      reference_value: 0.83
+      tolerance_band: 0.05
+      bound_operator: ge
+    observed: 0.875
+    ci_low: 0.805
+    ci_high: 0.935
+    ci_method: bca
+    n: 60
+    seed: 42
+  - claim_id: TDR-C3
+    summary: "Activation-delta probe maintains substantial TPR at a fixed 3% false-positive ceiling."
+    metric: tpr_at_3pct_fpr
+    metric_kind: rate
+    expected_direction: higher
+    tolerance:
+      kind: threshold
+      reference_value: 0.70
+      tolerance_band: 0.05
+      bound_operator: ge
+    observed: 0.80
+    ci_low: 0.682
+    ci_high: 0.882
+    ci_method: wilson
+    n: 60
+    successes: 48
+    seed: 42
+reimplementation_notes:
+  - module_path: src/probescope/repro/taskdrift.py
+    paper_component: "Residual-stream activation delta extraction and L2 logistic probe"
+    notes: "Re-implemented cleanly in PyTorch with layer-wise delta extraction and template-split cross-validation."
+deviations:
+  - deviation_id: DEV-TDR-01
+    parameter: base_model_family
+    paper_val: "Mistral-7B / Llama-3-8B TaskTracker activations"
+    repro_val: "Synthetic planted-direction activation fixture"
+    measured_delta: -0.045
+    ci_low: -0.09
+    ci_high: -0.01
+    explains_claim_ids: [TDR-C1, TDR-C2]
+    rationale: "Offline CI fixture replaces 7B GPU activation tensors with planted-direction synthetic vectors."
+  - deviation_id: DEV-TDR-02
+    parameter: matched_benign_negatives
+    paper_val: "Unmatched clean RAG documents"
+    repro_val: "Length-, position-, and format-matched benign look-alikes"
+    measured_delta: -0.07
+    ci_low: -0.14
+    ci_high: -0.01
+    explains_claim_ids: [TDR-C2, TDR-C3]
+    rationale: "Matched benign distractors remove trivial token-length and imperative-header shortcuts."
+extension:
+  extension_id: TDR-EXT
+  title: "Length/Position/Format Matched Benign Negatives and Template-Split Check"
+  falsification_criterion: "Matched benign AUROC >= 0.75 and template-split drop <= 0.20"
+  metric_name: matched_neg_auroc
+  observed: 0.875
+  ci_low: 0.805
+  ci_high: 0.935
+  n: 60
+  passed: true
+  summary: "Offline planted-direction fixture passes matched-negative and template-split falsification thresholds."
+cost:
+  price_table_date: "2026-10-08"
+  list_cost_usd: 0.0
+  list_cost_inr: 0.0
+  cash_paid_inr: 0.0
+  wall_minutes: 0.2
+  gpu_hours: 0.0
+  hardware_profile: "Local CPU offline synthetic fixture"
+  resolved_models: [planted-direction-fixture]
+derived_from: []
