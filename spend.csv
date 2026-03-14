@@ -1,0 +1,3 @@
+date,repro_id,model_id,input_tokens,cached_tokens,output_tokens,gpu_hours,wall_minutes,list_cost_usd,list_cost_inr,cash_paid_inr,notes
+2026-03-29,probescope,synthetic-tasktracker-delta-fixture,0,0,0,0.008511,0.51066,0.0,0.0,0.0,ProbeScope offline TaskTracker repro-first fp64_synthetic
+2026-03-29,probescope,synthetic-fixture:gemma-3-1b-it,0,0,0,0.013403,0.80418,0.0,0.0,0.0,ProbeScope offline linear probes with 4 mandatory controls
