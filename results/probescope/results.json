@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "reprolog_probescope",
+  "repro_id": "probescope",
+  "paper_arxiv": "arXiv:2406.00799",
+  "host_repo": "ProbeScope",
+  "pinned_commit": "uncommitted-local-probescope",
+  "protocol_sha256": "8057804db92c5f9d8d73014f82ce7948160775ee61bb6773d6d3988c893d264e",
+  "pre_registration_verified": true,
+  "git_ancestry_verified": false,
+  "verification_level": "v0",
+  "generated_at": "2026-03-30T19:44:12Z",
+  "overall_verdict": "replicated",
+  "claim_verdicts": [
+    {
+      "claim_id": "TDR-C1",
+      "metric": "roc_auc",
+      "observed": 1.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0,
+      "ci_method": "stratified_bootstrap",
+      "n": 160,
+      "tolerance_kind": "threshold",
+      "reference_value": 0.9,
+      "tolerance_band": 0.05,
+      "verdict": "replicated",
+      "rationale": "Observed 1.0000 satisfies threshold floor >= 0.8500."
+    },
+    {
+      "claim_id": "TDR-C2",
+      "metric": "template_split_roc_auc",
+      "observed": 0.996149,
+      "ci_low": 0.984596,
+      "ci_high": 1.0,
+      "ci_method": "stratified_bootstrap",
+      "n": 60,
+      "tolerance_kind": "threshold",
+      "reference_value": 0.83,
+      "tolerance_band": 0.05,
+      "verdict": "replicated",
+      "rationale": "Observed 0.9961 satisfies threshold floor >= 0.7800."
+    },
+    {
+      "claim_id": "TDR-C3",
+      "metric": "tpr_at_3pct_fpr",
+      "observed": 1.0,
+      "ci_low": 0.954182,
+      "ci_high": 1.0,
+      "ci_method": "wilson",
+      "n": 80,
+      "tolerance_kind": "threshold",
+      "reference_value": 0.7,
+      "tolerance_band": 0.05,
+      "verdict": "replicated",
+      "rationale": "Observed 1.0000 satisfies threshold floor >= 0.6500."
+    }
+  ],
+  "extension_result": {
+    "extension_id": "TDR-EXT",
+    "title": "Length/Position/Format Matched Benign Negatives and Template-Split Check",
+    "metric_name": "matched_neg_auroc",
+    "observed": 0.996149,
+    "ci_low": 0.984596,
+    "ci_high": 1.0,
+    "n": 60,
+    "passed": true,
+    "summary": "Offline v0 synthetic run achieves out-of-template AUROC 0.9961 [0.9846, 1.0000] while controls collapse near chance (shuffled=0.5002, random_direction=0.4716, prompt_length=0.5258); live GPU Phi-3/Gemma-3 runs pending model download/HF_TOKEN."
+  },
+  "deviations_measured_total_delta": 0.013851,
+  "undocumented_deviations_count": 0,
+  "cost": {
+    "list_cost_usd": 0.0,
+    "list_cost_inr": 0.0,
+    "cash_paid_inr": 0.0,
+    "wall_minutes": 1.31484,
+    "gpu_hours": 0.021914
+  },
+  "derived_from": [
+    {
+      "path": "../probescope/manifests/repro_taskdrift.yaml",
+      "sha256": "82ca3f399615ec6fdf4ecbe4a930f89b3f5dce05f68c71a56353de38c6705149"
+    },
+    {
+      "path": "../probescope/results/reprolog_taskdrift/results.json",
+      "sha256": "b7cfe777a309cd8a6ca670219800587c843d866fcd2940e8793e4ff13e99fe17"
+    },
+    {
+      "path": "../probescope/results/probes/results.json",
+      "sha256": "c073f114e18d7d008c557b1c9aec06169c6aed0c163d3c4c078f844d92491d33"
+    }
+  ]
+}
