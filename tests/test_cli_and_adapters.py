@@ -127,6 +127,30 @@ def test_adapters_handle_missing_or_empty_dirs(tmp_path: Path) -> None:
     assert ks is not None
     assert ks.kramak_vs_plain_pass_delta == pytest.approx(0.33)
 
+    fake_probe = tmp_path / "probescope"
+    (fake_probe / "results" / "reprolog_taskdrift").mkdir(parents=True)
+    (fake_probe / "results" / "probes").mkdir(parents=True)
+    (fake_probe / "results" / "reprolog_taskdrift" / "results.json").write_text(
+        json.dumps(
+            {
+                "suite": "reprolog_taskdrift_offline",
+                "metrics": [{"name": "ood_roc_auc", "value": 1.0}],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (fake_probe / "results" / "probes" / "results.json").write_text(
+        json.dumps({"controls": {"split_by_template": {"out_template_auroc": 0.996}}}),
+        encoding="utf-8",
+    )
+    ps = load_probescope_summary(fake_probe)
+    assert ps is not None
+    assert ps.results_json_path.name == "results.json"
+    assert ps.probes_payload is not None
+    assert ps.probes_payload["controls"]["split_by_template"][
+        "out_template_auroc"
+    ] == pytest.approx(0.996)
+
 
 def test_claims_digest_changes_when_tolerance_changes() -> None:
     m = load_manifest(Path("tests/fixtures/manifests/holdout.yaml"))
