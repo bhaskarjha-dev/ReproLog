@@ -1,3 +1,5 @@
 date,repro_id,model_id,input_tokens,cached_tokens,output_tokens,gpu_hours,wall_minutes,list_cost_usd,list_cost_inr,cash_paid_inr,notes
+2026-05-19,kramak_bench,claude-haiku-5-5,116400,38400,23580,0.0,40.2,0.025314,2.354202,0.0,Kramak Bench offline fixture_demo (24 runs across 4 conditions)
+2026-05-19,kramak_bench,gpt-6-luna,111400,37150,22578,0.0,40.2,0.022801,2.120445,0.0,Kramak Bench offline fixture_demo (24 runs across 4 conditions)
 2026-03-29,probescope,synthetic-tasktracker-delta-fixture,0,0,0,0.008511,0.51066,0.0,0.0,0.0,ProbeScope offline TaskTracker repro-first fp64_synthetic
 2026-03-29,probescope,synthetic-fixture:gemma-3-1b-it,0,0,0,0.013403,0.80418,0.0,0.0,0.0,ProbeScope offline linear probes with 4 mandatory controls
