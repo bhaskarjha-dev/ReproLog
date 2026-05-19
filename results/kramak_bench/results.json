@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "reprolog_kramak_bench",
+  "repro_id": "kramak_bench",
+  "paper_arxiv": "arXiv:2602.11988",
+  "host_repo": "Kramak Bench",
+  "pinned_commit": "uncommitted-local-kramak-bench",
+  "protocol_sha256": "8057804db92c5f9d8d73014f82ce7948160775ee61bb6773d6d3988c893d264e",
+  "pre_registration_verified": true,
+  "git_ancestry_verified": false,
+  "verification_level": "v0",
+  "generated_at": "2026-05-19T21:33:14Z",
+  "overall_verdict": "gap-explained",
+  "claim_verdicts": [
+    {
+      "claim_id": "AGT-C1",
+      "metric": "pass_hat_1_delta_pp",
+      "observed": 50.0,
+      "ci_low": 33.3333,
+      "ci_high": 66.6667,
+      "ci_method": "bca",
+      "n": 4,
+      "tolerance_kind": "value",
+      "reference_value": 4.0,
+      "tolerance_band": 15.0,
+      "verdict": "gap-explained",
+      "rationale": "Observed 50.0000 [33.3333, 66.6667] lies outside [-11.0000, 19.0000], and measured deviation deltas account for the shift."
+    },
+    {
+      "claim_id": "AGT-C2",
+      "metric": "cost_overhead_ratio",
+      "observed": 0.369096,
+      "ci_low": 0.199427,
+      "ci_high": 0.538765,
+      "ci_method": "bca",
+      "n": 4,
+      "tolerance_kind": "value",
+      "reference_value": 0.2,
+      "tolerance_band": 0.15,
+      "verdict": "replicated",
+      "rationale": "95% CI [0.1994, 0.5388] overlaps pre-registered tolerance band [0.0500, 0.3500] in the predicted direction."
+    },
+    {
+      "claim_id": "AGT-C3",
+      "metric": "steps_overhead_ratio",
+      "observed": 0.702381,
+      "ci_low": 0.571429,
+      "ci_high": 0.833333,
+      "ci_method": "bca",
+      "n": 4,
+      "tolerance_kind": "value",
+      "reference_value": 0.15,
+      "tolerance_band": 0.15,
+      "verdict": "gap-explained",
+      "rationale": "Observed 0.7024 [0.5714, 0.8333] lies outside [0.0000, 0.3000], and measured deviation deltas account for the shift."
+    }
+  ],
+  "extension_result": {
+    "extension_id": "AGT-EXT",
+    "title": "Enforced 9-State FSM Process Condition (kramak vs plain)",
+    "metric_name": "pass_hat_1_kramak_minus_plain",
+    "observed": 0.333333,
+    "ci_low": 0.333333,
+    "ci_high": 0.333333,
+    "n": 4,
+    "passed": true,
+    "summary": "Offline fixture replay across 48 trajectories shows kramak FSM improves pass^1 by +33.3 pp while holding out-of-scope edits at 0.0 and cutting rework_line_share by -6.7 pp vs plain AGENTS.md (live API runs pending)."
+  },
+  "deviations_measured_total_delta": 0.46,
+  "undocumented_deviations_count": 0,
+  "cost": {
+    "list_cost_usd": 0.048115,
+    "list_cost_inr": 4.474647,
+    "cash_paid_inr": 0.0,
+    "wall_minutes": 80.4,
+    "gpu_hours": 0.0
+  },
+  "derived_from": [
+    {
+      "path": "../kramak/bench/PREREGISTRATION.md",
+      "sha256": "c54bec31507b27df69a2e9eb0a2e92af166b4a6522d26d57bba6896d8b427b66"
+    },
+    {
+      "path": "../kramak/bench/results/fixture_demo/results.json",
+      "sha256": "ed1a6bfe9a7608c378ea4e0612edc564fa8ddd94025988bb6817dcdea98cd2b3"
+    }
+  ]
+}
