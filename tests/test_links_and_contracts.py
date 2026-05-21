@@ -69,6 +69,19 @@ def test_verify_manifest_links_validates_derived_hashes_and_git_sha(tmp_path: Pa
     assert res_bad.passed is False
     assert res_bad.derived_hashes_valid is False
 
+    # External sibling artifacts are skipped cleanly only when sibling dir does not exist and host_repo_dir is None.
+    ext_only = good.model_copy(
+        update={
+            "derived_from": [
+                DerivedSource(path="../missing_sibling/results/out.json", sha256="a" * 64)
+            ]
+        }
+    )
+    res_ci = verify_manifest_links(ext_only, repo_root=repo, host_repo_dir=None)
+    assert res_ci.passed is True
+    res_strict = verify_manifest_links(ext_only, repo_root=repo, host_repo_dir=repo)
+    assert res_strict.passed is False
+
 
 def test_contracts_json_schemas_valid() -> None:
     for schema_file in Path("contracts").glob("*.schema.json"):

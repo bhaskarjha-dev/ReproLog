@@ -89,6 +89,15 @@ def verify_manifest_links(
             if alt.exists():
                 resolved = alt
         if not resolved.exists():
+            # Allow standalone CI (without sibling checkouts) to skip relative ../sibling artifacts
+            # when check_host_siblings=False (host_repo_dir is None) and that sibling root is absent.
+            parts = Path(src.path).parts
+            is_external_sibling = len(parts) >= 2 and parts[0] == ".."
+            sibling_root_present = (
+                (repo_root / ".." / parts[1]).exists() if is_external_sibling else True
+            )
+            if is_external_sibling and host_repo_dir is None and not sibling_root_present:
+                continue
             derived_ok = False
             errors.append(f"Missing derived_from artifact: {src.path}")
             continue
