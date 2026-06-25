@@ -151,6 +151,17 @@ def test_adapters_handle_missing_or_empty_dirs(tmp_path: Path) -> None:
         "out_template_auroc"
     ] == pytest.approx(0.996)
 
+    fake_holdout = tmp_path / "holdout"
+    ho_dir = fake_holdout / "results" / "indiafinbench" / "2026-07-28-reprolog"
+    ho_dir.mkdir(parents=True)
+    (ho_dir / "repro_indiafinbench_summary.json").write_text(
+        json.dumps({"repro_id": "holdout", "claims": {"IFB-C2": {"observed": 15.0}}}),
+        encoding="utf-8",
+    )
+    hs = load_holdout_summary(fake_holdout)
+    assert hs is not None
+    assert hs.payload["claims"]["IFB-C2"]["observed"] == pytest.approx(15.0)
+
 
 def test_claims_digest_changes_when_tolerance_changes() -> None:
     m = load_manifest(Path("tests/fixtures/manifests/holdout.yaml"))
