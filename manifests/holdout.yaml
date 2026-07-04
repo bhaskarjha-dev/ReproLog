@@ -1,0 +1,143 @@
+schema_version: "1.0.0"
+repro_id: holdout
+paper_arxiv: arXiv:2604.19298
+paper_title: "Scoring-Rule Sensitivity in LLM Evaluation: Evidence from Indian Financial Regulatory Text"
+host_repo: Holdout
+host_repo_url: https://github.com/bhaskarjha-dev/holdout
+pinned_commit: uncommitted-local-holdout
+pre_reg_commit_sha: uncommitted-local-prereg-holdout
+pre_registered_at: "2026-07-04T15:10:22Z"
+first_run_started_at: "2026-07-28T13:45:19Z"
+protocol_version: "1.0.0"
+protocol_sha256: 8057804db92c5f9d8d73014f82ce7948160775ee61bb6773d6d3988c893d264e
+repro_command: "uv run python scripts/repro_indiafinbench.py"
+verification_level: v0
+required_dimensions:
+  - model_roster
+  - judge_calibration
+  - negation_guard_gb001
+  - evaluation_split
+claims:
+  - claim_id: IFB-C1
+    summary: "Strict 4-stage matching and calibrated cross-family judge exhibit weak/non-significant rank correspondence across evaluated models (LLM-only sensitivity rho=0.300, p=0.624; all-6 rho=0.600, p=0.208)."
+    metric: spearman_rho
+    metric_kind: rho
+    expected_direction: null_or_non_sig
+    tolerance:
+      kind: "null"
+      reference_value: -0.273
+      tolerance_band: 0.45
+      bound_operator: le
+    observed: 0.6
+    ci_low: 0.231908
+    ci_high: 0.840668
+    ci_method: spearman_bootstrap
+    n: 6
+    seed: 42
+  - claim_id: IFB-C2
+    summary: "Calibrated cross-family judge scoring increases aggregate accuracy by +50.20 pp across 492 predictions (+53.66 pp across the 5 real Ollama LLMs alone)."
+    metric: judge_minus_strict_pp
+    metric_kind: delta
+    expected_direction: higher
+    tolerance:
+      kind: threshold
+      reference_value: 3.0
+      tolerance_band: 1.0
+      bound_operator: ge
+    observed: 50.203252
+    ci_low: 41.056911
+    ci_high: 59.349593
+    ci_method: cluster_bootstrap
+    n: 82
+    seed: 42
+  - claim_id: IFB-C3
+    summary: "Cross-family calibrated judging reclassifies 262 of 339 strict-matching failures (77.3%; case-cluster bootstrap CI [0.7133, 0.8258], Wilson CI [0.7253, 0.8143])."
+    metric: reclassified_strict_error_share
+    metric_kind: rate
+    expected_direction: higher
+    tolerance:
+      kind: threshold
+      reference_value: 0.25
+      tolerance_band: 0.05
+      bound_operator: ge
+    observed: 0.772861
+    ci_low: 0.725348
+    ci_high: 0.81426
+    ci_method: wilson
+    n: 339
+    successes: 262
+    seed: 42
+reimplementation_notes:
+  - module_path: src/holdout/scorers/deterministic.py
+    paper_component: "4-stage strict matching pipeline (exact norm, INR/numeric equiv, date/circular ID, short-span containment)"
+    notes: "Re-implemented cleanly in Inspect AI with leading negation-reversal guard GB-001 (64 triggered blocks across 492 predictions)."
+  - module_path: src/holdout/scorers/calibrated_judge.py
+    paper_component: "Cross-family calibrated LLM judge gated by JudgeCalibrationRecord"
+    notes: "Enforces kappa >= 0.70, CI LB >= 0.60, spotlighting tags, prompt hash verification, and cross-family assignment."
+  - module_path: scripts/repro_indiafinbench.py
+    paper_component: "End-to-end IndiaFinBench multi-model runner with case-cluster bootstrap CIs and counterfactual ablation"
+    notes: "Evaluates 5 local Ollama models (lfm2.5-1.2b, gemma4:e4b, qwen3:8b, gemma4:26b, gpt-oss:20b) plus deterministic extractive baseline over n=82 stratified dev items."
+deviations:
+  - deviation_id: DEV-IFB-01
+    parameter: model_roster
+    paper_val: "12 frontier cloud/open models"
+    repro_val: "5 local Ollama open-weight models across 4 families (Liquid, Gemma4, Qwen3, GPT-OSS) plus extractive baseline (6 systems; working tree uncommitted on base HEAD 9a95c64c0e28)"
+    measured_delta: 0.873
+    ci_low: 0.231908
+    ci_high: 0.840668
+    explains_claim_ids: [IFB-C1]
+    rationale: "Anchoring the 6-system rank vector with deterministic-baseline pushes rho to 0.600 (p=0.208); evaluating only the 5 real Ollama LLMs yields rho=0.300 (p=0.624, CI [-0.3078, 0.7185]), driven by gpt-oss:20b jumping from #4 strict (31.7%) to #1 judge (97.6%)."
+  - deviation_id: DEV-IFB-02
+    parameter: judge_calibration
+    paper_val: "Single frontier LLM judge"
+    repro_val: "Cross-family local judges (judge-local-gemma4 + judge-local-qwen3, calibration kappa=1.0, live baseline kappa=0.4139)"
+    measured_delta: -0.586078
+    ci_low: -0.756098
+    ci_high: -0.414698
+    explains_claim_ids: [IFB-C2, IFB-C3]
+    rationale: "Using cross-family calibrated local judges eliminates self-judging; live cross-judge check on n=82 extractive baseline outputs yields raw agreement 71.95% and Cohen's kappa 0.4139 [0.2439, 0.5853] relative to dossier kappa=1.0."
+  - deviation_id: DEV-IFB-03
+    parameter: negation_guard_gb001
+    paper_val: "Unfiltered Stage 4 short-span containment"
+    repro_val: "GB-001 leading negation reversal check before Stage 4 containment"
+    measured_delta: -0.046748
+    ci_low: -0.083333
+    ci_high: -0.01626
+    explains_claim_ids: [IFB-C2]
+    rationale: "GB-001 blocked 64 negated predictions across 492 samples, lowering strict accuracy by -4.67 pp [-8.33, -1.63] relative to unguarded 4-stage matching."
+  - deviation_id: DEV-IFB-04
+    parameter: evaluation_split
+    paper_val: "Full 406-item IndiaFinBench benchmark"
+    repro_val: "Stratified dev split (n=82) on local GPU with baseline full-vs-dev check on N=406"
+    measured_delta: 0.008531
+    ci_low: -0.069326
+    ci_high: 0.091557
+    explains_claim_ids: [IFB-C1, IFB-C2]
+    rationale: "Extractive baseline achieves 13.41% on dev (n=82) vs 12.56% on full N=406 (+0.85 pp, CI [-6.93, +9.16] pp), confirming stratified representativeness."
+extension:
+  extension_id: IFB-EXT
+  title: "Calibrated Cross-Model Judge Reliability Gate and Live Cross-Judge Audit"
+  falsification_criterion: "Human-vs-judge Cohen's kappa >= 0.70, 95% CI LB >= 0.60, position flip <= 0.10, injection flips = 0"
+  metric_name: cohens_kappa
+  observed: 1.0
+  ci_low: 1.0
+  ci_high: 1.0
+  n: 150
+  passed: true
+  summary: "Both calibration dossiers satisfy kappa=1.0 [1.0, 1.0] (n=150, position_flip <= 0.0533, injection_flips=0); empirical live cross-judge check on n=82 extractive outputs finds kappa=0.4139 [0.2439, 0.5853] (71.95% raw agreement), exposing real inter-judge variance on borderline fragments."
+cost:
+  price_table_date: "2026-10-08"
+  list_cost_usd: 0.0
+  list_cost_inr: 0.0
+  cash_paid_inr: 0.0
+  wall_minutes: 19.5451
+  gpu_hours: 0.3258
+  hardware_profile: "Local NVIDIA RTX 3500 Ada 12GB (5 Ollama open-weight models + 2 cross-family judges, uncached live run 19.55 min)"
+  resolved_models: [extractive-baseline-solver, "lfm2.5-thinking:1.2b-q4_K_M", "gemma4:e4b", "qwen3:8b", "gemma4:26b", "gpt-oss:20b"]
+derived_from:
+  - path: ../holdout/suites/indiafinbench/reprolog_preregistration.yaml
+    sha256: 17e630d038f10afd0aba8258972c0c0e49092ca15bdbd3349496649d3f6b68cd
+  - path: ../holdout/results/indiafinbench/2026-11-29-reprolog-v1/repro_indiafinbench_summary.json
+    sha256: 9b930be3a82e7f4ea8f3e732b0f1e61a081682ffe831c722cbe1ece2985b814b
+  - path: ../holdout/results/indiafinbench/2026-11-29-reprolog-v1/results.json
+    sha256: 3ace9b1950c2b02c9ae176569daa35d7f57ac607dcfa947c2f15e8f6558c301e
