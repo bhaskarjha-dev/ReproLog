@@ -80,7 +80,7 @@ def test_e2e_offline_three_paper_bundle_tmlr_and_c8(tmp_path: Path) -> None:
         out_json=ev_out,
         readme_path=readme_copy,
     )
-    assert len(ev_report.rows) >= 3
+    assert len(ev_report.rows) == 5
     ev_text = ev_out.read_text(encoding="utf-8")
     assert "accepted" not in ev_text.lower()
     assert "submitted" not in ev_text.lower()
