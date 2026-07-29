@@ -218,8 +218,7 @@ def render_tmlr_report(
             f"- **Actual Cash Paid:** INR `{manifest.cost.cash_paid_inr:.2f}`",
             f"- **Wall Time / GPU Hours:** `{manifest.cost.wall_minutes:.2f}` min / `{manifest.cost.gpu_hours:.4f}` GPU-h",
             "",
-            "## 9. Threats to Validity and Non-Claims
-",
+            "## 9. Threats to Validity and Non-Claims",
             "",
             (
                 "- Results apply strictly to the evaluated datasets, models, seeds, and host commit referenced "

@@ -20,7 +20,7 @@ This report evaluates `arXiv:2604.19298` inside `Holdout` under the shared `PROT
 
 | Claim ID | Metric | Observed [95% CI] | n | Rule | Reference / Band | Verdict |
 |---|---|---|---:|---|---|---|
-| `IFB-C1` | `spearman_rho` | 0.6000 [0.2319, 0.8407] | 6 | `null` | -0.2730 (+/- 0.4500) | `gap-explained` |
+| `IFB-C1` | `spearman_rho` | 0.6000 [0.2319, 0.8407] | 6 | `null` | <= 0.4500 (paper -0.2730) | `gap-explained` |
 | `IFB-C2` | `judge_minus_strict_pp` | 50.2033 [41.0569, 59.3496] | 82 | `threshold` | >= 2.0000 (ref 3.0000, slack 1.0000) | `replicated` |
 | `IFB-C3` | `reclassified_strict_error_share` | 0.7729 [0.7253, 0.8143] | 339 | `threshold` | >= 0.2000 (ref 0.2500, slack 0.0500) | `replicated` |
 
