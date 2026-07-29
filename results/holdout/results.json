@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "reprolog_holdout",
+  "repro_id": "holdout",
+  "paper_arxiv": "arXiv:2604.19298",
+  "host_repo": "Holdout",
+  "pinned_commit": "uncommitted-local-holdout",
+  "protocol_sha256": "8057804db92c5f9d8d73014f82ce7948160775ee61bb6773d6d3988c893d264e",
+  "pre_registration_verified": true,
+  "git_ancestry_verified": false,
+  "verification_level": "v0",
+  "generated_at": "2026-07-29T20:18:36Z",
+  "overall_verdict": "gap-explained",
+  "claim_verdicts": [
+    {
+      "claim_id": "IFB-C1",
+      "metric": "spearman_rho",
+      "observed": 0.6,
+      "ci_low": 0.231908,
+      "ci_high": 0.840668,
+      "ci_method": "spearman_bootstrap",
+      "n": 6,
+      "tolerance_kind": "null",
+      "reference_value": -0.273,
+      "tolerance_band": 0.45,
+      "verdict": "gap-explained",
+      "rationale": "Observed 0.6000 exceeds null upper bound 0.4500; measured deviations explain the shift."
+    },
+    {
+      "claim_id": "IFB-C2",
+      "metric": "judge_minus_strict_pp",
+      "observed": 50.203252,
+      "ci_low": 41.056911,
+      "ci_high": 59.349593,
+      "ci_method": "cluster_bootstrap",
+      "n": 82,
+      "tolerance_kind": "threshold",
+      "reference_value": 3.0,
+      "tolerance_band": 1.0,
+      "verdict": "replicated",
+      "rationale": "Observed 50.2033 satisfies threshold floor >= 2.0000."
+    },
+    {
+      "claim_id": "IFB-C3",
+      "metric": "reclassified_strict_error_share",
+      "observed": 0.772861,
+      "ci_low": 0.725348,
+      "ci_high": 0.81426,
+      "ci_method": "wilson",
+      "n": 339,
+      "tolerance_kind": "threshold",
+      "reference_value": 0.25,
+      "tolerance_band": 0.05,
+      "verdict": "replicated",
+      "rationale": "Observed 0.7729 satisfies threshold floor >= 0.2000."
+    }
+  ],
+  "extension_result": {
+    "extension_id": "IFB-EXT",
+    "title": "Calibrated Cross-Model Judge Reliability Gate and Live Cross-Judge Audit",
+    "metric_name": "cohens_kappa",
+    "observed": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 150,
+    "passed": true,
+    "summary": "Both calibration dossiers satisfy kappa=1.0 [1.0, 1.0] (n=150, position_flip <= 0.0533, injection_flips=0); empirical live cross-judge check on n=82 extractive outputs finds kappa=0.4139 [0.2439, 0.5853] (71.95% raw agreement), exposing real inter-judge variance on borderline fragments."
+  },
+  "deviations_measured_total_delta": 1.514357,
+  "undocumented_deviations_count": 0,
+  "cost": {
+    "list_cost_usd": 0.0,
+    "list_cost_inr": 0.0,
+    "cash_paid_inr": 0.0,
+    "wall_minutes": 19.5451,
+    "gpu_hours": 0.3258
+  },
+  "derived_from": [
+    {
+      "path": "../holdout/suites/indiafinbench/reprolog_preregistration.yaml",
+      "sha256": "17e630d038f10afd0aba8258972c0c0e49092ca15bdbd3349496649d3f6b68cd"
+    },
+    {
+      "path": "../holdout/results/indiafinbench/2026-11-29-reprolog-v1/repro_indiafinbench_summary.json",
+      "sha256": "9b930be3a82e7f4ea8f3e732b0f1e61a081682ffe831c722cbe1ece2985b814b"
+    },
+    {
+      "path": "../holdout/results/indiafinbench/2026-11-29-reprolog-v1/results.json",
+      "sha256": "3ace9b1950c2b02c9ae176569daa35d7f57ac607dcfa947c2f15e8f6558c301e"
+    }
+  ]
+}

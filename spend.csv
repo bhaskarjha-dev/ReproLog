@@ -1,4 +1,11 @@
 date,repro_id,model_id,input_tokens,cached_tokens,output_tokens,gpu_hours,wall_minutes,list_cost_usd,list_cost_inr,cash_paid_inr,notes
+2026-07-28,holdout,extractive-baseline-solver,0,0,0,0.0,0.01,0.0,0.0,0.0,IndiaFinBench extractive baseline dev(n=82) and all(N=406)
+2026-07-28,holdout,lfm2.5-thinking:1.2b-q4_K_M,16672,0,79936,0.04,2.40,0.0,0.0,0.0,Local Ollama generation n=82 dev items
+2026-07-28,holdout,gemma4:e4b,16248,0,4105,0.03,1.80,0.0,0.0,0.0,Local Ollama generation n=82 dev items
+2026-07-28,holdout,qwen3:8b,16911,0,5343,0.04,2.40,0.0,0.0,0.0,Local Ollama generation n=82 dev items
+2026-07-28,holdout,gemma4:26b,16576,0,3755,0.06,3.60,0.0,0.0,0.0,Local Ollama generation n=82 dev items
+2026-07-28,holdout,gpt-oss:20b,20739,0,18675,0.0558,3.3451,0.0,0.0,0.0,Local Ollama generation n=82 dev items
+2026-07-28,holdout,judge-local-cross-family,346692,0,37344,0.10,6.00,0.0,0.0,0.0,Cross-family calibrated judging (574 evals) via gemma4:e4b and qwen3:8b
 2026-05-19,kramak_bench,claude-haiku-5-5,116400,38400,23580,0.0,40.2,0.025314,2.354202,0.0,Kramak Bench offline fixture_demo (24 runs across 4 conditions)
 2026-05-19,kramak_bench,gpt-6-luna,111400,37150,22578,0.0,40.2,0.022801,2.120445,0.0,Kramak Bench offline fixture_demo (24 runs across 4 conditions)
 2026-03-29,probescope,synthetic-tasktracker-delta-fixture,0,0,0,0.008511,0.51066,0.0,0.0,0.0,ProbeScope offline TaskTracker repro-first fp64_synthetic
