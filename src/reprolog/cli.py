@@ -103,7 +103,7 @@ def evaluate_manifest_bundle(
             pre_registration_verified=pre_reg.verified,
             git_ancestry_verified=pre_reg.git_ancestry_verified,
             verification_level=manifest.verification_level,
-            generated_at=__import__('datetime').datetime.now(__import__('datetime').UTC).isoformat().replace("+00:00", "Z"),
+            generated_at=resolve_utc_now().isoformat().replace("+00:00", "Z"),
             overall_verdict=overall,
             claim_verdicts=verdicts,
             extension_result=C2ExtensionSummary(

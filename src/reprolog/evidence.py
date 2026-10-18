@@ -79,7 +79,7 @@ def build_evidence_report(
     ci_run_url: str | None = None,
 ) -> EvidenceReport:
     """Compile and schema-validate evidence.json and update README.md first-screen table."""
-    now = datetime.now(UTC)
+    now = resolve_utc_now()
     commit_sha = current_git_sha(repo_root)
     today = now.strftime("%Y-%m-%d")
 
